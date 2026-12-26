@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="Horizonte 2027 — organiza metas, hábitos e conquistas.">
+<title>Horizonte 2027</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<a href="#" class="brand"><i class="fa-solid fa-compass"></i><span>Horizonte <b>2027</b></span></a>
+<div class="profile">
+<div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
+<div><strong>Meu espaço</strong><small>O meu ano, as minhas metas</small></div>
+</div>
+<nav class="navigation">
+<span class="nav-label">MENU PRINCIPAL</span>
+<a href="#dashboard" class="nav-item active" data-page="dashboard"><i class="fa-solid fa-house"></i>Início</a>
+<a href="#goals" class="nav-item" data-page="goals"><i class="fa-solid fa-bullseye"></i>Objetivos</a>
+<a href="#calendar" class="nav-item" data-page="calendar"><i class="fa-solid fa-calendar-days"></i>Calendário</a>
+<a href="#habits" class="nav-item" data-page="habits"><i class="fa-solid fa-repeat"></i>Hábitos</a>
+<a href="#journal" class="nav-item" data-page="journal"><i class="fa-solid fa-book-open"></i>Diário</a>
+<a href="#gallery" class="nav-item" data-page="gallery"><i class="fa-solid fa-images"></i>Galeria</a>
+<span class="nav-label">ACOMPANHAMENTO</span>
+<a href="#achievements" class="nav-item" data-page="achievements"><i class="fa-solid fa-trophy"></i>Conquistas</a>
+<a href="#reports" class="nav-item" data-page="reports"><i class="fa-solid fa-chart-line"></i>Relatórios</a>
+<span class="nav-label">PREFERÊNCIAS</span>
+<a href="#settings" class="nav-item" data-page="settings"><i class="fa-solid fa-gear"></i>Configurações</a>
+<a href="#about" class="nav-item" data-page="about"><i class="fa-solid fa-circle-info"></i>Sobre</a>
+</nav>
+<div class="sidebar-footer"><i class="fa-solid fa-heart"></i> Um passo de cada vez.</div>
+</aside>
+
+<main class="main-content">
+<header class="topbar">
+<button id="menu-toggle" class="icon-button" aria-label="Abrir menu"><i class="fa-solid fa-bars"></i></button>
+<div><span class="eyebrow">O TEU ESPAÇO DE EVOLUÇÃO</span><h2>Horizonte 2027</h2></div>
+<button id="theme-toggle" class="icon-button" aria-label="Mudar tema"><i class="fa-solid fa-moon"></i></button>
+</header>
+
+<section class="page active" id="page-dashboard">
+<div class="welcome-section">
+<div><span class="eyebrow">UM NOVO ANO, NOVAS POSSIBILIDADES</span><h1>Constrói o teu <span>Horizonte.</span></h1><p>Organiza os teus planos. Acompanha o teu progresso. Faz acontecer.</p></div>
+<button class="primary-button" id="dashboard-add-goal"><i class="fa-solid fa-plus"></i> Nova meta</button>
+</div>
+<div class="stats-grid">
+<div class="stat-card"><i class="fa-solid fa-bullseye"></i><span>Total de metas</span><strong id="stat-total-goals">0</strong></div>
+<div class="stat-card"><i class="fa-solid fa-check-circle"></i><span>Metas concluídas</span><strong id="stat-completed-goals">0</strong></div>
+<div class="stat-card"><i class="fa-solid fa-fire"></i><span>Hábitos ativos</span><strong id="stat-habits">0</strong></div>
+<div class="stat-card"><i class="fa-solid fa-chart-pie"></i><span>Progresso anual</span><strong id="stat-progress">0%</strong></div>
+</div>
+<section class="panel annual-progress">
+<div class="panel-heading"><div><span class="eyebrow">VISÃO GERAL</span><h3>O teu progresso em 2027</h3></div><strong id="annual-progress-value">0%</strong></div>
+<div class="progress-track"><div id="annual-progress-bar" class="progress-fill"></div></div>
+<p id="annual-progress-text">Ainda há muito por conquistar.</p>
+</section>
+<div class="dashboard-grid">
+<section class="panel">
+<div class="panel-heading"><div><span class="eyebrow">PRIORIDADES</span><h3>Metas em destaque</h3></div><a href="#goals" data-page="goals">Ver todas</a></div>
+<div id="dashboard-goals" class="goals-list"></div>
+</section>
+<section class="panel">
+<div class="panel-heading"><div><span class="eyebrow">ORGANIZAÇÃO</span><h3>Próximos eventos</h3></div><a href="#calendar" data-page="calendar">Calendário</a></div>
+<div id="dashboard-events"></div>
+</section>
+</div>
+<section class="panel">
+<div class="panel-heading"><div><span class="eyebrow">CONSISTÊNCIA</span><h3>Hábitos de hoje</h3></div><a href="#habits" data-page="habits">Ver hábitos</a></div>
+<div id="dashboard-habits"></div>
+</section>
+</section>
+
+<section class="page" id="page-goals">
+<div class="page-heading"><div><span class="eyebrow">PLANEAMENTO</span><h2>Os meus objetivos</h2><p>Transforma os teus planos em resultados concretos.</p></div><button class="primary-button" id="add-goal-btn"><i class="fa-solid fa-plus"></i> Nova meta</button></div>
+<div class="toolbar"><input type="search" id="goal-search" placeholder="Pesquisar metas..."><select id="goal-filter"><option value="all">Todas as metas</option><option value="active">Em andamento</option><option value="completed">Concluídas</option></select></div>
+<div id="goals-list" class="goals-grid"></div>
+</section>
+
+<section class="page" id="page-calendar">
+<div class="page-heading"><div><span class="eyebrow">PLANEAMENTO DO TEMPO</span><h2>Calendário</h2><p>Organiza os teus compromissos e acompanha as datas importantes.</p></div><button class="primary-button" id="add-event-btn"><i class="fa-solid fa-plus"></i> Novo evento</button></div>
+<section class="panel calendar-panel">
+<div class="calendar-header"><button id="prev-month" class="icon-button"><i class="fa-solid fa-chevron-left"></i></button><h3 id="calendar-month">Janeiro 2027</h3><button id="next-month" class="icon-button"><i class="fa-solid fa-chevron-right"></i></button></div>
+<div class="calendar-weekdays"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+<div id="calendar-days" class="calendar-days"></div>
+</section>
+<section class="panel month-details"><div class="panel-heading"><div><span class="eyebrow">ORGANIZAÇÃO MENSAL</span><h3>Detalhes do mês</h3></div></div><div id="month-events" class="month-events"></div></section>
+</section>
+
+<section class="page" id="page-habits">
+<div class="page-heading"><div><span class="eyebrow">CONSISTÊNCIA DIÁRIA</span><h2>Os meus hábitos</h2><p>Pequenas ações repetidas constroem grandes resultados.</p></div><button class="primary-button" id="add-habit-btn"><i class="fa-solid fa-plus"></i> Novo hábito</button></div>
+<section class="panel"><div class="panel-heading"><h3>Hábitos em acompanhamento</h3></div><div id="habits-list" class="habits-list"></div></section>
+</section>
+
+<section class="page" id="page-journal">
+<div class="page-heading"><div><span class="eyebrow">REFLEXÃO E MEMÓRIAS</span><h2>O meu diário</h2><p>Regista ideias, experiências e acontecimentos importantes.</p></div><button class="primary-button" id="add-journal-btn"><i class="fa-solid fa-plus"></i> Nova anotação</button></div>
+<section class="panel"><div class="panel-heading"><h3>As minhas anotações</h3></div><div id="journal-list" class="journal-list"></div></section>
+</section>
+
+<section class="page" id="page-gallery">
+<div class="page-heading"><div><span class="eyebrow">MOMENTOS IMPORTANTES</span><h2>A minha galeria</h2><p>Guarda fotografias que representam a tua evolução.</p></div><button class="primary-button" id="add-photo-btn"><i class="fa-solid fa-plus"></i> Adicionar foto</button></div>
+<section class="panel"><div class="panel-heading"><h3>Recordações de 2027</h3></div><div id="gallery-grid" class="gallery-grid"></div></section>
+</section>
+
+<section class="page" id="page-achievements">
+<div class="page-heading"><div><span class="eyebrow">PROGRESSO RECONHECIDO</span><h2>As minhas conquistas</h2><p>Cada objetivo concluído representa um passo em frente.</p></div></div>
+<section class="panel"><div id="achievements-list" class="achievements-list"></div></section>
+</section>
+
+<section class="page" id="page-reports">
+<div class="page-heading"><div><span class="eyebrow">ANÁLISE DA EVOLUÇÃO</span><h2>Os meus relatórios</h2><p>Analisa os resultados e acompanha o teu progresso.</p></div></div>
+<div class="reports-grid">
+<section class="panel"><h3>Resumo das metas</h3><div id="goals-report"></div></section>
+<section class="panel"><h3>Resumo dos hábitos</h3><div id="habits-report"></div></section>
+<section class="panel"><h3>Atividade do diário</h3><div id="journal-report"></div></section>
+</div>
+</section>
+
+<section class="page" id="page-settings">
+<div class="page-heading"><div><span class="eyebrow">PERSONALIZAÇÃO</span><h2>Configurações</h2><p>Adapta o Horizonte 2027 às tuas preferências.</p></div></div>
+<section class="panel settings-panel">
+<div class="setting-item"><div><h3>Aparência</h3><p>Escolhe o tema visual da aplicação.</p></div><button class="secondary-button" id="settings-theme-toggle">Alterar tema</button></div>
+<div class="setting-item"><div><h3>Exportar dados</h3><p>Guarda uma cópia dos teus registos.</p></div><button class="secondary-button" id="export-data-btn"><i class="fa-solid fa-download"></i> Exportar</button></div>
+<div class="setting-item"><div><h3>Importar dados</h3><p>Restaura uma cópia de segurança.</p></div><button class="secondary-button" id="import-data-btn"><i class="fa-solid fa-upload"></i> Importar</button><input type="file" id="import-file" accept=".json" hidden></div>
+</section>
+</section>
+
+<section class="page" id="page-about">
+<div class="page-heading"><div><span class="eyebrow">SOBRE O PROJETO</span><h2>Sobre o Horizonte 2027</h2><p>Um espaço para transformar intenções em realizações.</p></div></div>
+<section class="panel about-author"><h3>O propósito do Horizonte</h3><p>O Horizonte 2027 foi criado para ajudar pessoas a organizar objetivos, acompanhar hábitos, registar experiências e visualizar a própria evolução ao longo do ano.</p><div class="author-info"><span class="eyebrow">AUTORIA E DESENVOLVIMENTO</span><h3>Pedro José Miguel</h3><p>Desenvolvido por mim.</p></div></section>
+</section>
+
+<footer class="main-footer"><p>Horizonte 2027 — Um passo de cada vez.</p><p class="copyright">© 2026–2027. Todos os direitos reservados. Desenvolvido por Pedro José Miguel.</p></footer>
+</main>
+</div>
+
+<div class="modal" id="goal-modal"><div class="modal-content"><div class="modal-header"><h3 id="goal-modal-title">Nova meta</h3><button class="close-modal" data-close="goal-modal">&times;</button></div>
+<form id="goal-form"><input type="hidden" id="goal-id">
+<div class="form-group"><label for="goal-title">Título</label><input id="goal-title" required maxlength="100"></div>
+<div class="form-group"><label for="goal-description">Descrição</label><textarea id="goal-description"></textarea></div>
+<div class="form-group"><label for="goal-category">Categoria</label><select id="goal-category"><option>Pessoal</option><option>Profissional</option><option>Educação</option><option>Saúde</option><option>Financeiro</option><option>Outro</option></select></div>
+<div class="form-group"><label for="goal-date">Data limite</label><input type="date" id="goal-date"></div>
+<div class="form-group"><label for="goal-priority">Prioridade</label><select id="goal-priority"><option>Baixa</option><option selected>Média</option><option>Alta</option></select></div>
+<button type="submit" class="primary-button">Guardar meta</button></form></div></div>
+
+<div class="modal" id="event-modal"><div class="modal-content"><div class="modal-header"><h3>Novo evento</h3><button class="close-modal" data-close="event-modal">&times;</button></div>
+<form id="event-form"><input type="hidden" id="event-id">
+<div class="form-group"><label for="event-title">Nome</label><input id="event-title" required></div>
+<div class="form-group"><label for="event-date">Data</label><input type="date" id="event-date" required></div>
+<div class="form-group"><label for="event-description">Descrição</label><textarea id="event-description"></textarea></div>
+<button type="submit" class="primary-button">Guardar evento</button></form></div></div>
+
+<div class="modal" id="habit-modal"><div class="modal-content"><div class="modal-header"><h3>Novo hábito</h3><button class="close-modal" data-close="habit-modal">&times;</button></div>
+<form id="habit-form"><input type="hidden" id="habit-id">
+<div class="form-group"><label for="habit-title">Nome do hábito</label><input id="habit-title" required></div>
+<div class="form-group"><label for="habit-description">Descrição</label><textarea id="habit-description"></textarea></div>
+<button type="submit" class="primary-button">Guardar hábito</button></form></div></div>
+
+<div class="modal" id="journal-modal"><div class="modal-content"><div class="modal-header"><h3>Nova anotação</h3><button class="close-modal" data-close="journal-modal">&times;</button></div>
+<form id="journal-form"><input type="hidden" id="journal-id">
+<div class="form-group"><label for="journal-title">Título</label><input id="journal-title" required></div>
+<div class="form-group"><label for="journal-date">Data</label><input type="date" id="journal-date" required></div>
+<div class="form-group"><label for="journal-mood">Como foi o teu dia?</label><select id="journal-mood"><option>Excelente</option><option>Bom</option><option>Normal</option><option>Difícil</option></select></div>
+<div class="form-group"><label for="journal-content">Anotação</label><textarea id="journal-content" rows="5" required></textarea></div>
+<button type="submit" class="primary-button">Guardar anotação</button></form></div></div>
+
+<div class="modal" id="photo-modal"><div class="modal-content"><div class="modal-header"><h3>Adicionar fotografia</h3><button class="close-modal" data-close="photo-modal">&times;</button></div>
+<form id="photo-form"><div class="form-group"><label for="photo-title">Título</label><input id="photo-title" required></div>
+<div class="form-group"><label for="photo-date">Data</label><input type="date" id="photo-date"></div>
+<div class="form-group"><label for="photo-file">Fotografia</label><input type="file" id="photo-file" accept="image/*" required></div>
+<button type="submit" class="primary-button">Guardar fotografia</button></form></div></div>
+
+<div class="image-viewer" id="image-viewer"><button class="close-modal" id="close-image-viewer">&times;</button><img id="viewer-image" src="" alt="Fotografia ampliada"><p id="viewer-caption"></p></div>
+<div class="toast-container" id="toast-container"></div>
+<script src="script.js"></script>
+</body>
+</html>
